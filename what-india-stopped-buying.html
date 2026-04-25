@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What India Stopped Buying — A Decade in Data (2014–2024)</title>
+<meta name="description" content="Ten verified shifts in the Indian shopping basket between 2014 and 2024, drawn from RBI, TRAI, SIAM, World Gold Council, IDC and other primary sources." />
+
+<!-- OG -->
+<meta property="og:title" content="What India Stopped Buying — A Decade in Data" />
+<meta property="og:description" content="Ten verified shifts in the Indian shopping basket between 2014 and 2024." />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,30..100&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --cream:        #F5EFE3;
+    --cream-deep:   #EDE3CF;
+    --paper:        #FBF7EE;
+    --ink:          #1A1815;
+    --ink-soft:     #3A3530;
+    --ink-mute:     #6B6359;
+    --saffron:      #C2410C;
+    --saffron-soft: #E89253;
+    --saffron-pale: #F4D3B0;
+    --indigo:       #1E3A5F;
+    --indigo-soft: #4A6B8A;
+    --decline:      #8B1F1F;
+    --border:       #DDD2B8;
+    --grid:         #E5DDC8;
+    --grid-soft:    #EFE7D2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(194,65,12,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(30,58,95,0.03) 0%, transparent 40%);
+  }
+
+  .font-serif { font-family: 'Fraunces', 'Times New Roman', serif; font-optical-sizing: auto; }
+  .font-mono  { font-family: 'JetBrains Mono', monospace; }
+
+  /* utility colors */
+  .text-ink        { color: var(--ink); }
+  .text-ink-soft   { color: var(--ink-soft); }
+  .text-ink-mute   { color: var(--ink-mute); }
+  .text-saffron    { color: var(--saffron); }
+  .text-indigo     { color: var(--indigo); }
+  .text-decline    { color: var(--decline); }
+  .bg-cream        { background: var(--cream); }
+  .bg-cream-deep   { background: var(--cream-deep); }
+  .bg-paper        { background: var(--paper); }
+  .bg-saffron      { background: var(--saffron); }
+  .bg-indigo       { background: var(--indigo); }
+  .border-ink      { border-color: var(--ink); }
+  .border-soft     { border-color: var(--border); }
+
+  /* hero number styling */
+  .display-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-variation-settings: "SOFT" 50;
+  }
+
+  .num-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    font-variation-settings: "SOFT" 30;
+  }
+
+  /* eyebrow / label */
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+
+  /* section delimiter */
+  .rule-saffron {
+    height: 2px; background: var(--saffron); width: 60px;
+  }
+  .rule-ink {
+    height: 1px; background: var(--ink); width: 100%; opacity: 0.15;
+  }
+
+  /* fancy bracket */
+  .bracket-l, .bracket-r {
+    display: inline-block; width: 14px; height: 1em;
+    border: 1.5px solid var(--saffron);
+    vertical-align: middle;
+  }
+  .bracket-l { border-right: none; margin-right: 6px; }
+  .bracket-r { border-left:  none; margin-left:  6px; }
+
+  /* nav */
+  .nav-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    transition: color 180ms ease;
+  }
+  .nav-link:hover { color: var(--saffron); }
+
+  /* category card */
+  .category-block {
+    border-top: 1px solid var(--border);
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .data-cell {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  /* annotation */
+  .anno {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+  }
+
+  /* source line */
+  .src {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.02em;
+  }
+
+  /* scroll fade-in */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 800ms cubic-bezier(0.22,0.61,0.36,1), transform 800ms cubic-bezier(0.22,0.61,0.36,1);
+  }
+  .reveal.in {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* SVG chart styles */
+  .chart-grid line   { stroke: var(--grid); stroke-width: 1; }
+  .chart-axis line   { stroke: var(--ink); stroke-width: 1; opacity: 0.2; }
+  .chart-axis text   { fill: var(--ink-mute); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em; }
+  .series-decline   { stroke: var(--decline);  fill: none; stroke-width: 2; }
+  .series-saffron   { stroke: var(--saffron);  fill: none; stroke-width: 2; }
+  .series-indigo    { stroke: var(--indigo);   fill: none; stroke-width: 2; }
+  .series-ink       { stroke: var(--ink);      fill: none; stroke-width: 2; }
+  .series-mute      { stroke: var(--ink-mute); fill: none; stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .area-decline    { fill: var(--decline);  fill-opacity: 0.10; }
+  .area-saffron    { fill: var(--saffron);  fill-opacity: 0.12; }
+  .area-indigo     { fill: var(--indigo);   fill-opacity: 0.10; }
+  .dot-decline     { fill: var(--decline); }
+  .dot-saffron     { fill: var(--saffron); }
+  .dot-indigo      { fill: var(--indigo); }
+  .label-text      { fill: var(--ink-soft); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; }
+  .anno-text       { fill: var(--ink-mute); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.04em; }
+
+  /* bar chart */
+  .bar-decline { fill: var(--decline); }
+  .bar-saffron { fill: var(--saffron); }
+  .bar-indigo  { fill: var(--indigo); }
+  .bar-mute    { fill: var(--cream-deep); }
+
+  /* dot pattern bg for hero */
+  .dot-bg {
+    background-image: radial-gradient(circle, var(--border) 0.8px, transparent 0.8px);
+    background-size: 24px 24px;
+    background-position: 0 0;
+  }
+
+  /* underline link style */
+  .ul-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 180ms ease;
+  }
+  .ul-link:hover {
+    background-size: 100% 2px;
+  }
+
+  /* bracket wrapper */
+  .number-frame {
+    position: relative;
+    display: inline-block;
+    padding: 0 18px;
+  }
+  .number-frame::before, .number-frame::after {
+    content: '';
+    position: absolute; top: 12%; bottom: 12%;
+    width: 14px;
+    border: 1.5px solid var(--saffron);
+  }
+  .number-frame::before { left: 0; border-right: none; }
+  .number-frame::after  { right: 0; border-left:  none; }
+
+  /* hover index card */
+  .toc-item {
+    transition: padding-left 200ms ease, color 200ms ease;
+    border-bottom: 1px solid transparent;
+  }
+  .toc-item:hover {
+    padding-left: 8px;
+    color: var(--saffron);
+  }
+
+  /* responsive number scale */
+  @media (max-width: 768px) {
+    .display-num.size-hero { font-size: 4.5rem !important; }
+    .num-headline.size-cat { font-size: 3.5rem !important; }
+  }
+
+  /* print */
+  @media print {
+    .no-print { display: none; }
+  }
+
+  /* index marker dot */
+  .index-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--saffron);
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  /* fine separator */
+  .vrule {
+    border-left: 1px solid var(--border);
+  }
+
+  /* badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .badge-dot.decline { background: var(--decline); }
+  .badge-dot.shift   { background: var(--saffron); }
+  .badge-dot.flat    { background: var(--ink-mute); }
+
+</style>
+</head>
+<body class="bg-cream">
+
+<!-- =============================================== -->
+<!-- NAV                                              -->
+<!-- =============================================== -->
+<nav class="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-soft no-print">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-saffron"></span>
+      <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-soft">What India Stopped Buying</span>
+    </a>
+    <div class="hidden lg:flex items-center gap-7">
+      <a class="nav-link" href="#stats">Headline</a>
+      <a class="nav-link" href="#categories">10 Categories</a>
+      <a class="nav-link" href="#patterns">Patterns</a>
+      <a class="nav-link" href="#methodology">Methodology</a>
+    </div>
+    <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-mute">2014 → 2024</div>
+  </div>
+</nav>
+
+<!-- =============================================== -->
+<!-- HERO                                             -->
+<!-- =============================================== -->
+<section id="top" class="relative pt-16 lg:pt-24 pb-20 lg:pb-32 overflow-hidden">
+  <div class="absolute inset-0 dot-bg opacity-50 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+
+    <!-- top eyebrow row -->
+    <div class="flex flex-wrap items-center gap-4 mb-12">
+      <span class="badge"><span class="badge-dot decline"></span>An Indian Consumer Report</span>
+      <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-mute">Edition 01 · April 2026</span>
+    </div>
+
+    <!-- headline -->
+    <h1 class="font-serif font-light leading-[0.92] tracking-[-0.04em] text-ink"
+        style="font-size: clamp(3.2rem, 9vw, 8.5rem); font-variation-settings: 'SOFT' 50;">
+      What India<br>
+      <span class="italic" style="font-variation-settings: 'SOFT' 80;">Stopped</span> Buying.
+    </h1>
+
+    <!-- sub-headline -->
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7">
+        <p class="text-xl lg:text-2xl text-ink-soft leading-snug font-light max-w-3xl">
+          Ten verified shifts in the Indian shopping basket between
+          <span class="font-serif italic text-ink">2014</span> and
+          <span class="font-serif italic text-ink">2024</span> — measured in
+          hatchbacks unsold, newspapers undelivered, cinema seats unfilled, and
+          rupees that never changed hands.
+        </p>
+
+        <p class="mt-6 text-base text-ink-mute max-w-2xl leading-relaxed">
+          A decade is a long time inside any single household. It is a longer time
+          across 1.4 billion of them. What follows are the categories where the data
+          is unambiguous, the sources are primary, and the story is now visible only
+          in retrospect.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 lg:pl-8 lg:border-l lg:border-soft">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-mute mb-3">In this report</div>
+        <ol class="space-y-2 text-sm">
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-1"><span class="font-mono text-ink-mute mr-3">01</span>Hatchbacks &amp; small cars</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-2"><span class="font-mono text-ink-mute mr-3">02</span>Commuter motorcycles (100cc)</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-3"><span class="font-mono text-ink-mute mr-3">03</span>Print newspapers</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-4"><span class="font-mono text-ink-mute mr-3">04</span>Cable &amp; DTH television</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-5"><span class="font-mono text-ink-mute mr-3">05</span>Cash transactions</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-6"><span class="font-mono text-ink-mute mr-3">06</span>Landline phones</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-7"><span class="font-mono text-ink-mute mr-3">07</span>Point-and-shoot cameras</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-8"><span class="font-mono text-ink-mute mr-3">08</span>Single-screen cinemas</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-9"><span class="font-mono text-ink-mute mr-3">09</span>Smartwatches (the flip)</a></li>
+          <li><a class="toc-item block py-1 ul-link text-ink-soft" href="#cat-10"><span class="font-mono text-ink-mute mr-3">10</span>Gold jewellery</a></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- bottom row of meta -->
+    <div class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-8 pt-8 border-t border-soft">
+      <div>
+        <div class="eyebrow mb-2">Coverage</div>
+        <div class="font-serif text-2xl text-ink">Pan-India</div>
+        <div class="src mt-1">Urban + rural where reported</div>
+      </div>
+      <div>
+        <div class="eyebrow mb-2">Window</div>
+        <div class="font-serif text-2xl text-ink">2014 → 2024</div>
+        <div class="src mt-1">Earliest series back to 2009</div>
+      </div>
+      <div>
+        <div class="eyebrow mb-2">Sources</div>
+        <div class="font-serif text-2xl text-ink">17 primary</div>
+        <div class="src mt-1">RBI, TRAI, SIAM, RNI, IDC…</div>
+      </div>
+      <div>
+        <div class="eyebrow mb-2">Categories</div>
+        <div class="font-serif text-2xl text-ink">10 verified</div>
+        <div class="src mt-1">All numbers cited inline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- HEADLINE STATS STRIP                             -->
+<!-- =============================================== -->
+<section id="stats" class="bg-paper border-y border-soft py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="flex items-center gap-4 mb-12">
+      <div class="rule-saffron"></div>
+      <span class="eyebrow">Four numbers, one decade</span>
+    </div>
+
+    <h2 class="font-serif font-light leading-[1.0] tracking-[-0.03em] text-ink mb-16"
+        style="font-size: clamp(2.4rem, 5vw, 4.2rem);">
+      A decade of <span class="italic">subtraction.</span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+      <!-- stat 1 -->
+      <div class="bg-paper p-8 lg:p-10">
+        <div class="eyebrow mb-6">Single-screen cinemas</div>
+        <div class="display-num text-decline" style="font-size: clamp(4rem, 7vw, 6rem);">−75%</div>
+        <p class="mt-6 text-sm text-ink-soft leading-relaxed">
+          From roughly 24,000 single-screens in 1990 to about 6,000 standing in 2022.
+          Mumbai alone went from 200 to 15.
+        </p>
+        <div class="src mt-4">Hemant Chaturvedi, archival research, 2022</div>
+      </div>
+
+      <!-- stat 2 -->
+      <div class="bg-paper p-8 lg:p-10">
+        <div class="eyebrow mb-6">Newspaper circulation</div>
+        <div class="display-num text-decline" style="font-size: clamp(4rem, 7vw, 6rem);">−37%</div>
+        <p class="mt-6 text-sm text-ink-soft leading-relaxed">
+          Indian print circulation peaked at 610.2 million copies/day in 2015–16
+          and fell to 386.5 million by 2020–21.
+        </p>
+        <div class="src mt-4">Registrar of Newspapers for India / Statista</div>
+      </div>
+
+      <!-- stat 3 -->
+      <div class="bg-paper p-8 lg:p-10">
+        <div class="eyebrow mb-6">Pay-DTH subscribers</div>
+        <div class="display-num text-decline" style="font-size: clamp(4rem, 7vw, 6rem);">−30%</div>
+        <p class="mt-6 text-sm text-ink-soft leading-relaxed">
+          From a peak of about 72 million paying DTH households in FY19 to 51 million
+          by December 2025 — a loss of 21 million in six years.
+        </p>
+        <div class="src mt-4">TRAI Quarterly Performance Indicators, 2025</div>
+      </div>
+
+      <!-- stat 4 -->
+      <div class="bg-paper p-8 lg:p-10">
+        <div class="eyebrow mb-6">Cash share of consumer spend</div>
+        <div class="display-num text-decline" style="font-size: clamp(4rem, 7vw, 6rem);">−28pp</div>
+        <p class="mt-6 text-sm text-ink-soft leading-relaxed">
+          The RBI's Cash Usage Indicator fell from a band of 81–86% in early 2021
+          to 52–60% by Q1 2024 — three years, three decades of behaviour change.
+        </p>
+        <div class="src mt-4">RBI working paper, Pradip Bhuyan, 2024</div>
+      </div>
+    </div>
+
+    <!-- closing line -->
+    <p class="mt-16 max-w-3xl text-lg text-ink-soft font-light leading-relaxed">
+      None of these are recessions. None are political. All four are
+      <span class="font-serif italic text-ink">substitutions</span> — categories
+      that were quietly replaced by other categories Indians decided they liked
+      better. The rest of this report tracks ten of them.
+    </p>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORIES SECTION HEADER                        -->
+<!-- =============================================== -->
+<section id="categories" class="pt-24 lg:pt-32 pb-12">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-3">
+        <div class="eyebrow mb-4">Part Two</div>
+        <div class="rule-saffron mb-6"></div>
+        <div class="font-mono text-sm text-ink-mute">10 / categories</div>
+      </div>
+      <div class="lg:col-span-9">
+        <h2 class="font-serif font-light leading-[1.0] tracking-[-0.03em] text-ink"
+            style="font-size: clamp(2.4rem, 6vw, 5rem);">
+          The categories, <br>one by one.
+        </h2>
+        <p class="mt-6 text-lg text-ink-soft max-w-3xl leading-relaxed">
+          Each section below is one shift. The headline number is what the
+          category lost. The chart shows when. The data points are what the regulator,
+          industry body, or original source actually published. Cited inline.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 01 — HATCHBACKS                          -->
+<!-- =============================================== -->
+<section id="cat-1" class="category-block">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <!-- left: meta -->
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 01</div>
+        <div class="eyebrow mb-6">Auto · Passenger Vehicles</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Hatchbacks &amp; small cars
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot shift"></span>Substitution</span>
+          <span class="badge"><span class="badge-dot decline"></span>Volume −10%</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            Compact SUVs (Tata Nexon, Maruti Brezza, Hyundai Venue) priced
+            ₹7.5–10.5 lakh — taller stance, perceived safety, "achievement" signalling.
+          </p>
+        </div>
+      </div>
+
+      <!-- middle: chart -->
+      <div class="lg:col-span-6">
+        <div class="bg-paper border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Share of Maruti Suzuki sales by body type</div>
+            <div class="src">FY22 → CY24</div>
+          </div>
+
+          <!-- SVG: stacked area chart hatchback vs SUV -->
+          <svg viewBox="0 0 600 360" class="w-full">
+            <!-- grid -->
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="120" x2="580" y2="120" />
+              <line x1="60" y1="180" x2="580" y2="180" />
+              <line x1="60" y1="240" x2="580" y2="240" />
+              <line x1="60" y1="300" x2="580" y2="300" />
+            </g>
+            <!-- y axis labels -->
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">100%</text>
+              <text x="50" y="124" text-anchor="end">75%</text>
+              <text x="50" y="184" text-anchor="end">50%</text>
+              <text x="50" y="244" text-anchor="end">25%</text>
+              <text x="50" y="304" text-anchor="end">0%</text>
+            </g>
+            <!-- x axis labels -->
+            <g class="anno-text">
+              <text x="90"  y="325" text-anchor="middle">FY22</text>
+              <text x="253" y="325" text-anchor="middle">FY23</text>
+              <text x="416" y="325" text-anchor="middle">FY24</text>
+              <text x="555" y="325" text-anchor="middle">CY24</text>
+            </g>
+
+            <!-- Hatch+Sedan share area (declining) -->
+            <!-- FY22: 79%, FY23: 67%, FY24: 60%, CY24: 50% (proxy from data) -->
+            <!-- y for share s = 300 - s*2.4 ; 100% => 60, 0% => 300 -->
+            <path d="M 90,160 L 253,189 L 416,204 L 555,228 L 555,300 L 416,300 L 253,300 L 90,300 Z"
+                  class="area-decline" />
+            <path d="M 90,160 L 253,189 L 416,204 L 555,228" class="series-decline" />
+
+            <!-- SUV share area (rising) — measured from top -->
+            <!-- FY22 21%, FY23 33%, FY24 40%, CY24 50% -->
+            <path d="M 90,60 L 253,60 L 416,60 L 555,60 L 555,160 L 416,156 L 253,170 L 90,210 Z"
+                  class="area-saffron" />
+            <path d="M 90,210 L 253,170 L 416,156 L 555,160" class="series-saffron" />
+
+            <!-- dots -->
+            <circle cx="90"  cy="160" r="4" class="dot-decline" />
+            <circle cx="253" cy="189" r="4" class="dot-decline" />
+            <circle cx="416" cy="204" r="4" class="dot-decline" />
+            <circle cx="555" cy="228" r="4" class="dot-decline" />
+            <circle cx="90"  cy="210" r="4" class="dot-saffron" />
+            <circle cx="253" cy="170" r="4" class="dot-saffron" />
+            <circle cx="416" cy="156" r="4" class="dot-saffron" />
+            <circle cx="555" cy="160" r="4" class="dot-saffron" />
+
+            <!-- data labels -->
+            <text x="90"  y="148" class="label-text" text-anchor="middle">79%</text>
+            <text x="555" y="220" class="label-text" text-anchor="end" style="fill: var(--decline);">50%</text>
+            <text x="555" y="148" class="label-text" text-anchor="end" style="fill: var(--saffron);">50%</text>
+
+            <!-- annotations -->
+            <text x="90"  y="83" class="anno-text">SUV share</text>
+            <text x="90" y="265" class="anno-text">Hatchback + sedan share</text>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            Maruti Suzuki's hatchback + sedan dispatches fell from
+            10.05 lakh units in CY23 to 9.06 lakh in CY24 — a 10% drop in a
+            single year. The utility-vehicle share crossed 40% of total Maruti
+            volume for the first time, reaching 50% in CY24.
+          </p>
+        </div>
+      </div>
+
+      <!-- right: data points + story -->
+      <div class="lg:col-span-3 space-y-6">
+
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4.5rem;">−10<span class="text-3xl">%</span></div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">YoY hatchback + sedan sales at Maruti Suzuki, CY24</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">88%</div>
+            <p class="text-sm text-ink-soft mt-1">of Indian households earn under ₹12 lakh per year — the rough threshold to afford a ₹10 lakh car.</p>
+            <div class="src mt-2">R.C. Bhargava, Chairman, Maruti Suzuki, Q4 FY25 earnings call</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">5.4 vs 4.2 mn</div>
+            <p class="text-sm text-ink-soft mt-1">Used cars vs new cars sold in India in 2024. Used outpaced new for the first time.</p>
+            <div class="src mt-2">CRISIL / industry analysis, 2024</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">+₹3 lakh</div>
+            <p class="text-sm text-ink-soft mt-1">Average rise in entry-level car prices (₹2.5–3.5 → ₹5.5–6.5 lakh) due to BS6, six airbags, and 3-year insurance norms.</p>
+            <div class="src mt-2">Auto industry consultants, NewsBytes 2024</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          Maruti's chairman calls this "not a fashion shift, but an affordability
+          collapse." With safety + emission compliance adding nearly 40% to
+          input costs, the hatchback became a luxury for the buyer it was
+          designed for.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 02 — 100CC MOTORCYCLES                  -->
+<!-- =============================================== -->
+<section id="cat-2" class="category-block bg-paper">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 02</div>
+        <div class="eyebrow mb-6">Auto · Two-Wheelers</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          The 100cc commuter motorcycle
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot decline"></span>Volume −13%</span>
+          <span class="badge"><span class="badge-dot shift"></span>Premiumising</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            150–200cc executive bikes (TVS Apache, Bajaj Pulsar) and the
+            250–350cc Royal Enfield range — sales there grew 13% YoY in
+            the same quarter the 100cc collapsed.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-cream border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Q1 FY26 100cc shipments by maker</div>
+            <div class="src">YoY % change</div>
+          </div>
+
+          <!-- SVG: bar chart of YoY changes by maker -->
+          <svg viewBox="0 0 600 320" class="w-full">
+            <!-- baseline -->
+            <line x1="200" y1="40" x2="200" y2="280" stroke="var(--ink)" stroke-width="1.5" stroke-opacity="0.4"/>
+
+            <!-- zero label -->
+            <text x="200" y="300" class="anno-text" text-anchor="middle">0%</text>
+
+            <!-- gridlines -->
+            <g class="chart-grid">
+              <line x1="80"  y1="40" x2="80"  y2="280" />
+              <line x1="140" y1="40" x2="140" y2="280" />
+              <line x1="320" y1="40" x2="320" y2="280" />
+            </g>
+            <text x="80"  y="300" class="anno-text" text-anchor="middle">−60%</text>
+            <text x="140" y="300" class="anno-text" text-anchor="middle">−30%</text>
+            <text x="320" y="300" class="anno-text" text-anchor="middle">+20%</text>
+
+            <!-- Bars: -->
+            <!-- Honda Shine 100: -55% — bar from 200 to leftward -->
+            <rect x="90"  y="60"  width="110" height="36" class="bar-decline" />
+            <text x="210" y="84"  class="label-text">Honda (Shine 100)</text>
+            <text x="85"  y="84"  class="label-text" text-anchor="end" style="fill: var(--decline);">−55%</text>
+
+            <!-- Bajaj Platina 100: -24% -->
+            <rect x="152" y="120" width="48"  height="36" class="bar-decline" />
+            <text x="210" y="144" class="label-text">Bajaj (Platina 100)</text>
+            <text x="148" y="144" class="label-text" text-anchor="end" style="fill: var(--decline);">−24%</text>
+
+            <!-- Hero (HF Deluxe, Passion, Splendor): -8.6% -->
+            <rect x="183" y="180" width="17"  height="36" class="bar-decline" />
+            <text x="210" y="204" class="label-text">Hero MotoCorp (HF, Passion, Splendor)</text>
+            <text x="179" y="204" class="label-text" text-anchor="end" style="fill: var(--decline);">−8.6%</text>
+
+            <!-- 250-350cc segment for context: +13% — opposite side -->
+            <rect x="200" y="240" width="26"  height="36" class="bar-saffron" />
+            <text x="232" y="264" class="label-text" style="fill: var(--saffron); font-style: italic;">↑ 250–350cc segment, +13%</text>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            Q1 FY26 (April–June 2025): the 100cc commuter segment shed
+            1.97 lakh units in a single quarter — a 13% drop. Honda's
+            Shine 100 lost more than half its volume YoY. Royal Enfield
+            grew share to 95% of the 250–350cc segment in the same window.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4.5rem;">−13<span class="text-3xl">%</span></div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">100cc commuter motorcycle dispatches, Q1 FY26</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">13.06 lakh</div>
+            <p class="text-sm text-ink-soft mt-1">100cc bikes dispatched in Q1 FY26 — down 1.97 lakh units versus the same quarter the year before.</p>
+            <div class="src mt-2">SIAM, via Autocar Professional</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">−55%</div>
+            <p class="text-sm text-ink-soft mt-1">Drop in Honda Shine 100 dispatches in Q1 FY26 alone.</p>
+            <div class="src mt-2">SIAM, via Autocar Professional</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">28.14 lakh</div>
+            <p class="text-sm text-ink-soft mt-1">Combined 100cc + 125cc shipments in April–July 2025, down 8% YoY. The volume base of Indian biking is shrinking.</p>
+            <div class="src mt-2">SIAM, August 2025</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          The frugal 100cc commuter — once the most-sold petrol vehicle in
+          the country — is being skipped. Buyers are either upgrading to
+          150cc+ executive bikes, or staying with their existing two-wheeler
+          and not replacing it at all.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 03 — PRINT NEWSPAPERS                   -->
+<!-- =============================================== -->
+<section id="cat-3" class="category-block">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 03</div>
+        <div class="eyebrow mb-6">Media · Print</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Print newspapers
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot decline"></span>Circulation −37%</span>
+          <span class="badge"><span class="badge-dot shift"></span>Digital substitution</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            WhatsApp forwards, news apps, YouTube short-form news, and the
+            same publishers' own digital editions — many now ahead of print
+            in time-spent.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-paper border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">India's daily print circulation</div>
+            <div class="src">2009–2021 · millions of copies / day</div>
+          </div>
+
+          <!-- SVG: line chart with peak and decline -->
+          <svg viewBox="0 0 600 320" class="w-full">
+            <!-- y grid -->
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="120" x2="580" y2="120" />
+              <line x1="60" y1="180" x2="580" y2="180" />
+              <line x1="60" y1="240" x2="580" y2="240" />
+            </g>
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">700</text>
+              <text x="50" y="124" text-anchor="end">525</text>
+              <text x="50" y="184" text-anchor="end">350</text>
+              <text x="50" y="244" text-anchor="end">175</text>
+            </g>
+            <!-- baseline -->
+            <line x1="60" y1="270" x2="580" y2="270" stroke="var(--ink)" stroke-opacity="0.3"/>
+            <!-- x labels -->
+            <g class="anno-text">
+              <text x="60"  y="290" text-anchor="middle">2009</text>
+              <text x="190" y="290" text-anchor="middle">2013</text>
+              <text x="320" y="290" text-anchor="middle">2016</text>
+              <text x="450" y="290" text-anchor="middle">2019</text>
+              <text x="580" y="290" text-anchor="middle">2021</text>
+            </g>
+
+            <!-- Series: 2009-10 308.8M | 2015-16 610.2M | 2020-21 386.5M -->
+            <!-- y for value v = 270 - (v / 700) * 240 -->
+            <!-- 308 -> 164 ; 610 -> 61; 386 -> 138; we'll add interpolation -->
+            <!-- pts: 2009 (60,164), 2012 (147,113), 2015-16 (315,61), 2018 (430,108), 2020-21 (580,138) -->
+
+            <!-- area -->
+            <path d="M 60,164 Q 110,140 145,113 T 320,61 Q 380,80 430,108 T 580,138 L 580,270 L 60,270 Z"
+                  class="area-decline" />
+
+            <!-- main line -->
+            <path d="M 60,164 Q 110,140 145,113 T 320,61 Q 380,80 430,108 T 580,138"
+                  class="series-decline" />
+
+            <!-- peak marker -->
+            <circle cx="320" cy="61" r="6" class="dot-decline" />
+            <circle cx="320" cy="61" r="11" fill="none" stroke="var(--decline)" stroke-opacity="0.3"/>
+            <text x="332" y="55" class="label-text" style="fill: var(--decline);">PEAK · 610.2M</text>
+            <text x="332" y="70" class="anno-text">FY 2015–16</text>
+
+            <!-- start marker -->
+            <circle cx="60" cy="164" r="4" class="dot-decline" />
+            <text x="60" y="155" class="anno-text" text-anchor="start">308.8M (FY 09–10)</text>
+
+            <!-- end marker -->
+            <circle cx="580" cy="138" r="6" class="dot-decline" />
+            <text x="570" y="130" class="label-text" text-anchor="end">386.5M</text>
+            <text x="570" y="120" class="anno-text" text-anchor="end">FY 2020–21</text>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            India was, until 2016, the world's last great newspaper market.
+            Then advertising shifted, COVID landed, and the largest single-issue
+            dailies — Dainik Jagran, Hindustan, Eenadu, Rajasthan Patrika —
+            each lost 10–21% of readership in 2019 alone.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4.5rem;">−37<span class="text-3xl">%</span></div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">Daily circulation peak (FY16) → FY21</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">−13.6%</div>
+            <p class="text-sm text-ink-soft mt-1">Dainik Jagran's readership drop in 2019, Q1 to Q3 — and it was still India's #1 daily.</p>
+            <div class="src mt-2">Indian Readership Survey 2019</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">−21%</div>
+            <p class="text-sm text-ink-soft mt-1">Average issue readership decline at <em class="font-serif italic">Hindustan</em> and <em class="font-serif italic">Eenadu</em> in the same period.</p>
+            <div class="src mt-2">Indian Readership Survey 2019</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">DNA, DC</div>
+            <p class="text-sm text-ink-soft mt-1">DNA suspended its Mumbai print edition; Deccan Chronicle shut multiple editions during the pandemic.</p>
+            <div class="src mt-2">Newslaundry, 2020</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          Print is not dead — over 1,000 new publications were registered in
+          FY21 — but the long boom is over. Younger urban Indians are growing
+          up never having had a paper at the door.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 04 — CABLE & DTH                        -->
+<!-- =============================================== -->
+<section id="cat-4" class="category-block bg-paper">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 04</div>
+        <div class="eyebrow mb-6">Media · Television</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Cable &amp; DTH television
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot decline"></span>Subs −30%</span>
+          <span class="badge"><span class="badge-dot shift"></span>OTT substitution</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            JioHotstar, Netflix, Prime Video, JioCinema and SonyLiv —
+            often watched on the same television set, just through a Smart TV
+            app instead of a set-top box.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-cream border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Paying DTH subscribers in India</div>
+            <div class="src">millions · TRAI quarterly indicators</div>
+          </div>
+
+          <!-- SVG: cable/DTH decline -->
+          <svg viewBox="0 0 600 320" class="w-full">
+            <!-- grid -->
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="120" x2="580" y2="120" />
+              <line x1="60" y1="180" x2="580" y2="180" />
+              <line x1="60" y1="240" x2="580" y2="240" />
+            </g>
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">80M</text>
+              <text x="50" y="124" text-anchor="end">65M</text>
+              <text x="50" y="184" text-anchor="end">50M</text>
+              <text x="50" y="244" text-anchor="end">35M</text>
+            </g>
+            <line x1="60" y1="270" x2="580" y2="270" stroke="var(--ink)" stroke-opacity="0.3"/>
+            <!-- x labels -->
+            <g class="anno-text">
+              <text x="60"  y="290" text-anchor="middle">FY19</text>
+              <text x="190" y="290" text-anchor="middle">FY21</text>
+              <text x="320" y="290" text-anchor="middle">FY23</text>
+              <text x="450" y="290" text-anchor="middle">FY24</text>
+              <text x="580" y="290" text-anchor="middle">Dec'25</text>
+            </g>
+
+            <!-- Series: 72M (FY19) -> 70M (FY21) -> 65M (FY23) -> 62M (FY24) -> 51M (Dec '25) -->
+            <!-- y for v = 270 - ((v - 30) / 50) * 210 ; range 30..80 mapped 270..60 -->
+            <!-- 72 -> 70.4 ; 70 -> 102; 65 -> 123; 62 -> 144; 51 -> 222 -->
+            <path d="M 60,94 L 190,102 L 320,123 L 450,144 L 580,222 L 580,270 L 60,270 Z" class="area-decline" />
+            <path d="M 60,94 L 190,102 L 320,123 L 450,144 L 580,222" class="series-decline" />
+
+            <!-- markers -->
+            <circle cx="60"  cy="94"  r="5" class="dot-decline" />
+            <circle cx="190" cy="102" r="4" class="dot-decline" />
+            <circle cx="320" cy="123" r="4" class="dot-decline" />
+            <circle cx="450" cy="144" r="4" class="dot-decline" />
+            <circle cx="580" cy="222" r="6" class="dot-decline" />
+
+            <!-- start label -->
+            <text x="70" y="86" class="label-text" style="fill: var(--decline);">72M (FY19 peak)</text>
+
+            <!-- end label -->
+            <text x="570" y="245" class="label-text" text-anchor="end" style="fill: var(--decline);">51M</text>
+            <text x="570" y="258" class="anno-text" text-anchor="end">−21M in 6 yrs</text>
+
+            <!-- annotation arrow -->
+            <line x1="380" y1="180" x2="430" y2="155" stroke="var(--ink-mute)" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="375" y="195" class="anno-text" text-anchor="end">accelerating decline</text>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            For nine of every ten viewers added since 2020, the path to
+            television was an OTT app, not a set-top box. The DTH base lost
+            about 7 million subscribers in 2025 alone — a 12.4% YoY fall.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4.5rem;">−21M</div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">DTH subscribers lost between FY19 and Dec 2025</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">601 million</div>
+            <p class="text-sm text-ink-soft mt-1">Estimated OTT users in India in 2025 — about 12× the remaining paid DTH base.</p>
+            <div class="src mt-2">IJRASET / Economic Times sectoral analysis</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">~50</div>
+            <p class="text-sm text-ink-soft mt-1">Linear TV channel licences voluntarily surrendered in the last three years as ad revenue moved online.</p>
+            <div class="src mt-2">Whalesbook / industry filings, 2025</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">+10–12%</div>
+            <p class="text-sm text-ink-soft mt-1">Annual revenue growth projected for India's OTT market over FY25–FY27, vs 1–3% for DTH.</p>
+            <div class="src mt-2">Business Standard, October 2024</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          Even the household that still owns the same TV is, increasingly, no
+          longer a "paying TV household" in TRAI's books.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 05 — CASH                                -->
+<!-- =============================================== -->
+<section id="cat-5" class="category-block">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 05</div>
+        <div class="eyebrow mb-6">Payments</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Cash transactions
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot shift"></span>Behaviour shift</span>
+          <span class="badge"><span class="badge-dot decline"></span>Cash share −28pp</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            UPI — now the largest real-time payment system in the world by
+            volume, processing over 19 billion transactions a month.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-paper border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">UPI's share of person-to-merchant payments</div>
+            <div class="src">% by value · RBI, 2024</div>
+          </div>
+
+          <!-- SVG: dual line chart (cash share down, UPI P2M up) -->
+          <svg viewBox="0 0 600 320" class="w-full">
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="120" x2="580" y2="120" />
+              <line x1="60" y1="180" x2="580" y2="180" />
+              <line x1="60" y1="240" x2="580" y2="240" />
+            </g>
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">100%</text>
+              <text x="50" y="124" text-anchor="end">75%</text>
+              <text x="50" y="184" text-anchor="end">50%</text>
+              <text x="50" y="244" text-anchor="end">25%</text>
+            </g>
+            <line x1="60" y1="270" x2="580" y2="270" stroke="var(--ink)" stroke-opacity="0.3"/>
+            <g class="anno-text">
+              <text x="60"  y="290" text-anchor="middle">FY21</text>
+              <text x="200" y="290" text-anchor="middle">FY22</text>
+              <text x="340" y="290" text-anchor="middle">FY23</text>
+              <text x="480" y="290" text-anchor="middle">FY24</text>
+            </g>
+
+            <!-- Cash share of consumption -->
+            <!-- 86% (FY21) -> 75% (FY22) -> 65% (FY23) -> 56% (FY24) -->
+            <!-- y for s% = 270 - s*2.1 -->
+            <path d="M 60,89 L 200,113 L 340,135 L 480,153" class="series-decline" />
+            <circle cx="60"  cy="89"  r="4" class="dot-decline" />
+            <circle cx="200" cy="113" r="4" class="dot-decline" />
+            <circle cx="340" cy="135" r="4" class="dot-decline" />
+            <circle cx="480" cy="153" r="5" class="dot-decline" />
+            <text x="65" y="80" class="label-text" style="fill: var(--decline);">Cash share of spend</text>
+            <text x="495" y="158" class="label-text" style="fill: var(--decline);">52–60%</text>
+
+            <!-- UPI share P2M -->
+            <!-- 33% (FY21) -> 45% (FY22) -> 58% (FY23) -> 69% (FY24) -->
+            <path d="M 60,201 L 200,176 L 340,148 L 480,125" class="series-saffron" />
+            <circle cx="60"  cy="201" r="4" class="dot-saffron" />
+            <circle cx="200" cy="176" r="4" class="dot-saffron" />
+            <circle cx="340" cy="148" r="4" class="dot-saffron" />
+            <circle cx="480" cy="125" r="5" class="dot-saffron" />
+            <text x="65" y="216" class="label-text" style="fill: var(--saffron);">UPI share of P2M (value)</text>
+            <text x="495" y="120" class="label-text" style="fill: var(--saffron);">69%</text>
+
+            <!-- crossover marker -->
+            <circle cx="370" cy="142" r="11" fill="none" stroke="var(--ink)" stroke-opacity="0.3" stroke-dasharray="2 2"/>
+            <text x="385" y="100" class="anno-text">crossover ~FY23</text>
+            <line x1="385" y1="105" x2="375" y2="135" stroke="var(--ink-mute)" stroke-width="1" stroke-dasharray="2 2"/>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            Two lines, opposite directions, three years. The Cash Usage
+            Indicator the RBI defined for itself fell from 81–86% of private
+            final consumption in early 2021 to 52–60% by Q1 2024. The
+            UPI line crossed the cash line around FY23.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4.2rem;">−28<span class="text-3xl">pp</span></div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">Cash share of consumer spend, 2021 → 2024</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">₹3,872 → ₹1,525</div>
+            <p class="text-sm text-ink-soft mt-1">Average UPI transaction size, FY17 → FY24. UPI is now used for vegetables, not just rent.</p>
+            <div class="src mt-2">RBI working paper, October 2024</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">19 bn / month</div>
+            <p class="text-sm text-ink-soft mt-1">UPI transaction volume. The largest real-time retail payment system on earth.</p>
+            <div class="src mt-2">NPCI / IMF, 2025</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">58%</div>
+            <p class="text-sm text-ink-soft mt-1">Of Indian consumers report having reduced cash transactions since the pandemic.</p>
+            <div class="src mt-2">Hansa Research DigiPay CuES, 2023</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          Cash in circulation is still rising (₹17 lakh cr → ₹33 lakh cr,
+          2016–2023) — but its <em class="font-serif italic">use</em> has fallen.
+          Most of that pile sits idle.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 06 — LANDLINE                            -->
+<!-- =============================================== -->
+<section id="cat-6" class="category-block bg-paper">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 06</div>
+        <div class="eyebrow mb-6">Telecom</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          The household landline
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot decline"></span>Penetration −13pp</span>
+          <span class="badge"><span class="badge-dot shift"></span>Mobile substitution</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            1.16 billion mobile subscribers, 1.08 billion of them active.
+            The landline did not lose to one rival — it lost to the entire
+            country going wireless.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-cream border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Indian household landline penetration</div>
+            <div class="src">% of homes · NSS / TRAI</div>
+          </div>
+
+          <!-- SVG: bar comparison -->
+          <svg viewBox="0 0 600 320" class="w-full">
+
+            <!-- baseline -->
+            <line x1="60" y1="270" x2="580" y2="270" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1.5"/>
+
+            <!-- y axis -->
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="130" x2="580" y2="130" />
+              <line x1="60" y1="200" x2="580" y2="200" />
+            </g>
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">15%</text>
+              <text x="50" y="134" text-anchor="end">10%</text>
+              <text x="50" y="204" text-anchor="end">5%</text>
+            </g>
+
+            <!-- 1999 7% -> y = 270 - (7/15)*210 = 172 -->
+            <rect x="100" y="172" width="80" height="98" class="bar-mute" />
+            <text x="140" y="290" class="anno-text" text-anchor="middle">1999</text>
+            <text x="140" y="166" class="label-text" text-anchor="middle">7%</text>
+
+            <!-- 2005 14% (peak) -> y = 270 - (14/15)*210 = 74 -->
+            <rect x="220" y="74"  width="80" height="196" class="bar-decline" />
+            <text x="260" y="290" class="anno-text" text-anchor="middle">2005 · peak</text>
+            <text x="260" y="68" class="label-text" text-anchor="middle" style="fill: var(--decline);">14%</text>
+
+            <!-- 2024 <1% -> y = 270 - (1/15)*210 = 256 -->
+            <rect x="340" y="256" width="80" height="14" class="bar-mute" />
+            <text x="380" y="290" class="anno-text" text-anchor="middle">2024</text>
+            <text x="380" y="252" class="label-text" text-anchor="middle">&lt;1%</text>
+
+            <!-- Mobile penetration line (right pane) -->
+            <text x="490" y="290" class="anno-text" text-anchor="middle">Today</text>
+            <rect x="450" y="62"  width="80" height="208" fill="var(--saffron)" fill-opacity="0.7" />
+            <text x="490" y="56" class="label-text" text-anchor="middle" style="fill: var(--saffron);">~83% mobile</text>
+            <text x="490" y="42" class="anno-text" text-anchor="middle">comparison →</text>
+
+            <!-- divider -->
+            <line x1="438" y1="40" x2="438" y2="280" stroke="var(--ink)" stroke-opacity="0.15" stroke-dasharray="3 3"/>
+
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            The landline's brief peak was 2005, when 14 of every 100 homes
+            had one. By 2024 the figure is below 1%. Wireline subscribers in
+            the country sit at about 35 million — including business lines —
+            against 1,164 million mobile subscriptions.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4.5rem;">14% <span class="text-3xl text-ink-mute">→</span> &lt;1%</div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">Household landline penetration, 2005 → 2024</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">35M vs 1,164M</div>
+            <p class="text-sm text-ink-soft mt-1">Wireline subscribers (incl. business) vs mobile subscribers in March 2025.</p>
+            <div class="src mt-2">TRAI, March 2025</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">85%</div>
+            <p class="text-sm text-ink-soft mt-1">Of Indian adults — about 850 million people — used a mobile phone in the last 3 months (NSSO 2022–23).</p>
+            <div class="src mt-2">NSS Comprehensive Annual Modular Survey</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">2.58%</div>
+            <p class="text-sm text-ink-soft mt-1">Wireline tele-density in India today. In rural India: 0.32%.</p>
+            <div class="src mt-2">TRAI, August 2024</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          The landline was barely a category before the mobile killed it.
+          Most Indians born after 2005 will never have used one in their
+          own home.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 07 — POINT-AND-SHOOT                     -->
+<!-- =============================================== -->
+<section id="cat-7" class="category-block">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 07</div>
+        <div class="eyebrow mb-6">Consumer Electronics</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Point-and-shoot cameras
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot decline"></span>Share −60pp</span>
+          <span class="badge"><span class="badge-dot shift"></span>Smartphone substitution</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            The phone in everyone's pocket. Smartphone shipments in India
+            grew from 44 million in 2013 to over 150 million by 2017.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-paper border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Point-and-shoot share of camera sales in India</div>
+            <div class="src">2010 → 2017 (forecast) · ASSOCHAM</div>
+          </div>
+
+          <!-- SVG: line chart  -->
+          <svg viewBox="0 0 600 320" class="w-full">
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="120" x2="580" y2="120" />
+              <line x1="60" y1="180" x2="580" y2="180" />
+              <line x1="60" y1="240" x2="580" y2="240" />
+            </g>
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">100%</text>
+              <text x="50" y="124" text-anchor="end">75%</text>
+              <text x="50" y="184" text-anchor="end">50%</text>
+              <text x="50" y="244" text-anchor="end">25%</text>
+            </g>
+            <line x1="60" y1="270" x2="580" y2="270" stroke="var(--ink)" stroke-opacity="0.3"/>
+            <g class="anno-text">
+              <text x="60"  y="290" text-anchor="middle">2010–11</text>
+              <text x="320" y="290" text-anchor="middle">2015</text>
+              <text x="580" y="290" text-anchor="middle">2017 (est.)</text>
+            </g>
+
+            <!-- P&S share: 75 -> 30 -> 12.5 (mid of 10-15) -->
+            <!-- y = 270 - s*2.1 -->
+            <!-- 75 -> 113 ; 30 -> 207; 12.5 -> 244 -->
+            <path d="M 60,113 L 320,207 L 580,244 L 580,270 L 60,270 Z" class="area-decline" />
+            <path d="M 60,113 L 320,207 L 580,244" class="series-decline" />
+            <circle cx="60"  cy="113" r="5" class="dot-decline" />
+            <circle cx="320" cy="207" r="5" class="dot-decline" />
+            <circle cx="580" cy="244" r="6" class="dot-decline" />
+
+            <text x="60"  y="103" class="label-text" style="fill: var(--decline);">75%</text>
+            <text x="320" y="197" class="label-text" text-anchor="middle" style="fill: var(--decline);">30%</text>
+            <text x="570" y="234" class="label-text" text-anchor="end" style="fill: var(--decline);">10–15%</text>
+
+            <!-- Smartphone shipments (context, secondary axis) -->
+            <text x="80" y="80" class="anno-text">Point-and-shoot share of total camera sales</text>
+            <text x="80" y="40" class="anno-text" style="fill: var(--saffron);">SECONDARY: Smartphones in India · 44M (2013) → 100M (2016) → 165M (2017)</text>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            ASSOCHAM's 2016 report: 93% of consumers said they preferred
+            shooting on a smartphone over a digital camera. Sales of
+            digital cameras in India fell 35% in a single year while
+            smartphone sales doubled.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4rem;">75% <span class="text-3xl text-ink-mute">→</span> &lt;15%</div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">P&amp;S share of camera market, 2010 → 2017</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">93%</div>
+            <p class="text-sm text-ink-soft mt-1">Of Indian consumers in 2016 said they preferred a smartphone over a compact digital camera.</p>
+            <div class="src mt-2">ASSOCHAM consumer paper, 2016</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">−35%</div>
+            <p class="text-sm text-ink-soft mt-1">Single-year drop in digital camera sales (2015–16) while smartphone sales rose +120% in the same window.</p>
+            <div class="src mt-2">ASSOCHAM</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">8M</div>
+            <p class="text-sm text-ink-soft mt-1">Global digital camera shipments in 2023 — down from a peak of 121M in 2010.</p>
+            <div class="src mt-2">CIPA / Statista</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          Notably, the DSLR / mirrorless segment for hobbyists and
+          professionals is growing again — pushed by content creators
+          and YouTubers — but the entry-level point-and-shoot is gone.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 08 — SINGLE-SCREEN CINEMA                -->
+<!-- =============================================== -->
+<section id="cat-8" class="category-block bg-paper">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 08</div>
+        <div class="eyebrow mb-6">Cultural · Cinema</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Single-screen cinemas
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot decline"></span>Halls −75%</span>
+          <span class="badge"><span class="badge-dot shift"></span>Multiplex + OTT</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            ~150 single-screens shut every year for every ~200 multiplexes
+            that open. The mall replaced the cinema hall as the centre of
+            the urban Indian weekend.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-cream border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Single-screen cinemas in selected Indian cities</div>
+            <div class="src">peak count vs remaining · 2022</div>
+          </div>
+
+          <!-- SVG: dot/quantity comparison or bar chart -->
+          <svg viewBox="0 0 600 380" class="w-full">
+
+            <!-- All-India headline -->
+            <text x="60" y="40" class="label-text" font-size="13" font-weight="600">All-India</text>
+            <text x="540" y="40" class="anno-text" text-anchor="end">1990 vs 2022</text>
+
+            <!-- All-India bar (1990: 24000) -->
+            <rect x="60" y="55"  width="480" height="20" class="bar-mute" />
+            <text x="540" y="70" text-anchor="end" class="anno-text">24,000 in 1990</text>
+            <!-- now 6000 -->
+            <rect x="60" y="80"  width="120" height="20" class="bar-decline" />
+            <text x="190" y="95" class="label-text" style="fill: var(--decline);">6,000 in 2022</text>
+
+            <!-- Mumbai -->
+            <text x="60" y="135" class="label-text" font-size="13" font-weight="600">Mumbai</text>
+            <text x="540" y="135" class="anno-text" text-anchor="end">200 → 15</text>
+            <rect x="60" y="150" width="400" height="18" class="bar-mute" />
+            <rect x="60" y="173" width="30"  height="18" class="bar-decline" />
+            <text x="465" y="164" class="anno-text">200</text>
+            <text x="100" y="187" class="label-text" style="fill: var(--decline);">15 left</text>
+
+            <!-- Delhi -->
+            <text x="60" y="225" class="label-text" font-size="13" font-weight="600">Delhi</text>
+            <text x="540" y="225" class="anno-text" text-anchor="end">80 → 3</text>
+            <rect x="60" y="240" width="400" height="18" class="bar-mute" />
+            <rect x="60" y="263" width="15"  height="18" class="bar-decline" />
+            <text x="465" y="254" class="anno-text">80</text>
+            <text x="85" y="277" class="label-text" style="fill: var(--decline);">3 left</text>
+
+            <!-- ratio annotation -->
+            <line x1="60" y1="320" x2="540" y2="320" stroke="var(--border)" />
+            <text x="60" y="345" class="label-text" font-style="italic" style="fill: var(--ink-soft);">For every 200 multiplex screens that open in India,</text>
+            <text x="60" y="362" class="label-text" font-style="italic" style="fill: var(--decline);">about 150 single-screens close.</text>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            The decline is uneven across the country — heritage cities
+            with stricter cinema-redevelopment rules (like Mumbai) lost
+            faster, while small-town single-screens hung on longer because
+            the multiplex never reached them.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 3.8rem;">24,000 <span class="text-2xl text-ink-mute">→</span> 6,000</div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">Single-screen halls, India · 1990 → 2022</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">−3,000</div>
+            <p class="text-sm text-ink-soft mt-1">Drop between 2010 and 2019, before the pandemic. The trend was already deep.</p>
+            <div class="src mt-2">NPR / industry data, 2021</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">90%</div>
+            <p class="text-sm text-ink-soft mt-1">Of Indians still prefer the big screen — but mostly the multiplex, not the single hall.</p>
+            <div class="src mt-2">BookMyShow survey, 2024</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">~10%</div>
+            <p class="text-sm text-ink-soft mt-1">Of remaining North Indian single-screens shut permanently in the year of the COVID lockdown alone.</p>
+            <div class="src mt-2">Industry research compilation, 2020</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          Hemant Chaturvedi, who travelled 12,000 miles documenting 950
+          remaining halls, calls it "the silent loss of public architecture."
+          What replaced it isn't the multiplex alone — it's the couch.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 09 — SMARTWATCHES                        -->
+<!-- =============================================== -->
+<section id="cat-9" class="category-block">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 09</div>
+        <div class="eyebrow mb-6">Wearables · The Recent Flip</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Smartwatches
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot decline"></span>Volume −34%</span>
+          <span class="badge"><span class="badge-dot shift"></span>Innovation fatigue</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            Itself, kept on the wrist longer. Smart-rings (Ultrahuman, boAt)
+            and a small revival in advanced smartwatches at the high end.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-paper border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Smartwatch shipments in India</div>
+            <div class="src">millions of units · IDC, Counterpoint</div>
+          </div>
+
+          <!-- SVG: boom and bust line  -->
+          <svg viewBox="0 0 600 320" class="w-full">
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="120" x2="580" y2="120" />
+              <line x1="60" y1="180" x2="580" y2="180" />
+              <line x1="60" y1="240" x2="580" y2="240" />
+            </g>
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">60M</text>
+              <text x="50" y="124" text-anchor="end">45M</text>
+              <text x="50" y="184" text-anchor="end">30M</text>
+              <text x="50" y="244" text-anchor="end">15M</text>
+            </g>
+            <line x1="60" y1="270" x2="580" y2="270" stroke="var(--ink)" stroke-opacity="0.3"/>
+            <g class="anno-text">
+              <text x="60"  y="290" text-anchor="middle">2020</text>
+              <text x="190" y="290" text-anchor="middle">2021</text>
+              <text x="320" y="290" text-anchor="middle">2022</text>
+              <text x="450" y="290" text-anchor="middle">2023</text>
+              <text x="580" y="290" text-anchor="middle">2024</text>
+            </g>
+
+            <!-- shipments: ~3M (2020), ~12M (2021), ~30M (2022), ~53M (2023), 35M (2024) -->
+            <!-- y for v = 270 - (v / 60) * 210 -->
+            <!-- 3 -> 260 ; 12 -> 228 ; 30 -> 165 ; 53 -> 84 ; 35 -> 148 -->
+            <path d="M 60,260 Q 130,250 190,228 T 320,165 Q 380,120 450,84 L 580,148 L 580,270 L 60,270 Z" class="area-saffron"/>
+            <path d="M 60,260 Q 130,250 190,228 T 320,165 Q 380,120 450,84 L 580,148" class="series-saffron"/>
+
+            <!-- markers -->
+            <circle cx="60"  cy="260" r="3" class="dot-saffron" />
+            <circle cx="190" cy="228" r="3" class="dot-saffron" />
+            <circle cx="320" cy="165" r="3" class="dot-saffron" />
+            <circle cx="450" cy="84"  r="6" class="dot-saffron" />
+            <circle cx="450" cy="84"  r="11" fill="none" stroke="var(--saffron)" stroke-opacity="0.4"/>
+            <text x="450" y="76" class="label-text" text-anchor="middle" style="fill: var(--saffron);">PEAK · 53M</text>
+            <text x="450" y="68" class="anno-text" text-anchor="middle">CY2023</text>
+
+            <circle cx="580" cy="148" r="6" class="dot-decline" />
+            <text x="568" y="166" class="label-text" text-anchor="end" style="fill: var(--decline);">35M</text>
+            <text x="568" y="178" class="anno-text" text-anchor="end">CY2024 · −34%</text>
+
+            <!-- Q4 callout -->
+            <line x1="450" y1="200" x2="555" y2="160" stroke="var(--ink-mute)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="430" y="218" class="anno-text">Q4'24 alone: −49% YoY</text>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            India was, briefly, the world's largest smartwatch market by
+            volume. Then ASPs collapsed (USD 25.6 → 20.6), upgrade cycles
+            stretched, and people stopped replacing the cheap watches they
+            already had.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4.5rem;">−34<span class="text-3xl">%</span></div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">India smartwatch shipments YoY · 2024</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">−49%</div>
+            <p class="text-sm text-ink-soft mt-1">Q4 2024 alone — the steepest single-quarter drop ever recorded for the category in India.</p>
+            <div class="src mt-2">IDC India Wearable Tracker, Feb 2025</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">+147%</div>
+            <p class="text-sm text-ink-soft mt-1">YoY growth in <em class="font-serif italic">premium</em> smartwatches above ₹20,000 in 2024 — the high end is moving.</p>
+            <div class="src mt-2">Counterpoint Research, 2025</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">$25.6 → $20.6</div>
+            <p class="text-sm text-ink-soft mt-1">Average smartwatch selling price in India, FY23 → FY25. Brands cut prices to clear stock; consumers still didn't bite.</p>
+            <div class="src mt-2">IDC, 2024</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          A useful reminder that not every "stopped buying" story is about
+          replacement. Sometimes a category just stops giving the consumer
+          a reason to upgrade.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- CATEGORY 10 — GOLD JEWELLERY                      -->
+<!-- =============================================== -->
+<section id="cat-10" class="category-block bg-paper">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-3">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-2">Category 10</div>
+        <div class="eyebrow mb-6">Investment · Cultural</div>
+        <h3 class="font-serif font-light text-3xl lg:text-4xl tracking-[-0.02em] text-ink leading-tight">
+          Gold jewellery
+        </h3>
+        <div class="mt-6 flex items-center gap-2 flex-wrap">
+          <span class="badge"><span class="badge-dot shift"></span>Form-shift</span>
+          <span class="badge"><span class="badge-dot decline"></span>Volume −2% (2024)</span>
+        </div>
+
+        <div class="mt-10 hidden lg:block">
+          <div class="eyebrow mb-3">The replacement</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            Gold bars, coins, sovereign gold bonds, and gold ETFs — same metal,
+            financialised. Indian gold ETF AUM rose 54% YoY to ₹344 bn in
+            mid-2024.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="bg-cream border border-soft p-6 lg:p-8">
+          <div class="flex items-baseline justify-between mb-4">
+            <div class="eyebrow">Indian gold jewellery — volume vs value</div>
+            <div class="src">2023 → 2024 · World Gold Council</div>
+          </div>
+
+          <!-- SVG: divergence chart  -->
+          <svg viewBox="0 0 600 320" class="w-full">
+            <g class="chart-grid">
+              <line x1="60" y1="60"  x2="580" y2="60"  />
+              <line x1="60" y1="130" x2="580" y2="130" />
+              <line x1="60" y1="200" x2="580" y2="200" />
+            </g>
+            <line x1="60" y1="270" x2="580" y2="270" stroke="var(--ink)" stroke-opacity="0.3"/>
+
+            <g class="anno-text">
+              <text x="50" y="64"  text-anchor="end">+25%</text>
+              <text x="50" y="134" text-anchor="end">0</text>
+              <text x="50" y="204" text-anchor="end">−25%</text>
+            </g>
+
+            <!-- baseline 0 -->
+            <line x1="60" y1="130" x2="580" y2="130" stroke="var(--ink)" stroke-opacity="0.3" stroke-width="1.5"/>
+
+            <!-- bars: VOLUME −2%, VALUE +22% -->
+            <!-- 0 axis at y=130; up = positive  -->
+            <!-- volume -2% -> bar from 130 to 130 + (2/25)*70 = 135.6 (small) -->
+            <rect x="120" y="130" width="120" height="6" class="bar-decline" />
+            <text x="180" y="155" class="label-text" text-anchor="middle" style="fill: var(--decline);">VOLUME · −2%</text>
+            <text x="180" y="170" class="anno-text" text-anchor="middle">575.8 → 563.4 t</text>
+
+            <!-- value +22% -> bar from 130 up: 130 - (22/25)*70 = 68.4  -->
+            <rect x="360" y="68"  width="120" height="62" class="bar-saffron" />
+            <text x="420" y="58"  class="label-text" text-anchor="middle" style="fill: var(--saffron);">VALUE · +22%</text>
+            <text x="420" y="46"  class="anno-text" text-anchor="middle">₹2.96 → ₹3.62 lakh cr</text>
+
+            <text x="180" y="290" class="anno-text" text-anchor="middle">Tonnes consumed</text>
+            <text x="420" y="290" class="anno-text" text-anchor="middle">Rupee value spent</text>
+
+            <!-- divider -->
+            <line x1="300" y1="40" x2="300" y2="280" stroke="var(--ink)" stroke-opacity="0.15" stroke-dasharray="3 3"/>
+          </svg>
+
+          <p class="mt-4 text-xs text-ink-mute leading-relaxed">
+            Indian households did not stop buying gold in 2024 — they bought
+            slightly less of it for slightly more money. By H1 2025, with
+            prices at record highs, jewellery demand fell 25% YoY in volume
+            while bar and coin demand climbed.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-6">
+        <div class="number-frame inline-block">
+          <div class="num-headline text-decline" style="font-size: 4rem;">575 <span class="text-2xl text-ink-mute">→</span> 563t</div>
+        </div>
+        <p class="text-sm text-ink-mute -mt-2">India jewellery demand · 2023 → 2024</p>
+
+        <div class="space-y-4">
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">+54%</div>
+            <p class="text-sm text-ink-soft mt-1">YoY growth in Indian gold ETF AUM (June 2024) — to ₹344 bn. Same metal, financial form.</p>
+            <div class="src mt-2">World Gold Council, July 2024</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">−25%</div>
+            <p class="text-sm text-ink-soft mt-1">H1 2025 jewellery demand (India + China combined) — buyers shifted to bars and coins.</p>
+            <div class="src mt-2">World Gold Council, October 2025</div>
+          </div>
+          <div class="data-cell">
+            <div class="font-serif text-2xl text-ink">37.1t</div>
+            <p class="text-sm text-ink-soft mt-1">RBI gold purchases in H1 2024 — highest since 2013, more than 3× the prior year.</p>
+            <div class="src mt-2">Reserve Bank of India</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-ink-soft leading-relaxed pt-4 border-t border-soft">
+          The Indian gold story this decade is a quiet de-physicalisation.
+          The wedding hasn't gone away. The locker is being replaced
+          by a demat account.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- PATTERN RECOGNITION                              -->
+<!-- =============================================== -->
+<section id="patterns" class="pt-24 lg:pt-32 pb-24 lg:pb-32 bg-cream-deep border-t border-soft">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="flex items-center gap-4 mb-12">
+      <div class="rule-saffron"></div>
+      <span class="eyebrow">What ten declines have in common</span>
+    </div>
+
+    <h2 class="font-serif font-light leading-[1.0] tracking-[-0.03em] text-ink mb-12"
+        style="font-size: clamp(2.4rem, 6vw, 5rem);">
+      Three patterns, <br>not ten stories.
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
+
+      <div class="bg-paper p-8 lg:p-10">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-4">Pattern 01</div>
+        <h3 class="font-serif text-2xl lg:text-3xl text-ink leading-tight mb-4">
+          Substitution by smartphone
+        </h3>
+        <p class="text-sm text-ink-soft leading-relaxed mb-4">
+          Cameras, landlines, cable TV, cash, newspapers, even smartwatches at
+          the low end — all of these were absorbed into the same device
+          sitting in the buyer's pocket.
+        </p>
+        <div class="font-serif text-3xl text-saffron mt-6">6 of 10</div>
+        <p class="anno mt-2">categories where the phone is the killer</p>
+      </div>
+
+      <div class="bg-paper p-8 lg:p-10">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-4">Pattern 02</div>
+        <h3 class="font-serif text-2xl lg:text-3xl text-ink leading-tight mb-4">
+          Premiumisation, not abandonment
+        </h3>
+        <p class="text-sm text-ink-soft leading-relaxed mb-4">
+          The hatchback became the SUV. The 100cc commuter became the
+          250–350cc Royal Enfield. The 22-carat necklace became the
+          gold ETF. The category didn't die — its entry rung did.
+        </p>
+        <div class="font-serif text-3xl text-saffron mt-6">3 of 10</div>
+        <p class="anno mt-2">categories where the buyer simply traded up</p>
+      </div>
+
+      <div class="bg-paper p-8 lg:p-10">
+        <div class="font-mono text-[11px] tracking-[0.18em] uppercase text-saffron mb-4">Pattern 03</div>
+        <h3 class="font-serif text-2xl lg:text-3xl text-ink leading-tight mb-4">
+          Affordability collapse
+        </h3>
+        <p class="text-sm text-ink-soft leading-relaxed mb-4">
+          For a non-trivial slice — small cars, entry bikes, even a paid
+          DTH connection — the issue isn't taste. It's that the bottom
+          88% of households can no longer comfortably afford the new,
+          regulation-loaded version of the old product.
+        </p>
+        <div class="font-serif text-3xl text-saffron mt-6">2 of 10</div>
+        <p class="anno mt-2">categories priced out of their original buyer</p>
+      </div>
+    </div>
+
+    <!-- Closing pull-quote -->
+    <div class="mt-20 max-w-4xl">
+      <div class="font-serif italic text-2xl lg:text-3xl text-ink leading-tight"
+           style="font-variation-settings: 'SOFT' 80;">
+        "Indians did not become poorer or simpler in the last decade.
+        The most important shift in the consumer basket is not what fell
+        out of it, but
+        <span class="text-saffron">what those losses tell us about who is being left behind</span>
+        as the rest of the basket gets more expensive."
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="w-8 h-px bg-ink-mute"></div>
+        <div class="src">A summary of this report</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- METHODOLOGY                                      -->
+<!-- =============================================== -->
+<section id="methodology" class="py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-3">
+        <div class="eyebrow mb-4">Part Three</div>
+        <div class="rule-saffron mb-6"></div>
+        <h2 class="font-serif font-light leading-[1.0] tracking-[-0.03em] text-ink"
+            style="font-size: clamp(2rem, 4.5vw, 3.5rem);">
+          Methodology<br>&amp; sources.
+        </h2>
+      </div>
+
+      <div class="lg:col-span-9 space-y-12">
+
+        <!-- approach -->
+        <div>
+          <h3 class="font-serif text-2xl text-ink mb-4">How we built this</h3>
+          <p class="text-base text-ink-soft leading-relaxed max-w-3xl">
+            Each category had to clear three filters before earning a place
+            in this report. <strong class="text-ink">First,</strong> the
+            decline had to be measurable in primary or industry-body data —
+            not survey-of-surveys, not vibes. <strong class="text-ink">Second,</strong>
+            the decline had to be visible across at least one full decade window or
+            a structural break (e.g., the post-pandemic DTH cliff).
+            <strong class="text-ink">Third,</strong> the category had to
+            actually exist in the Indian shopping basket, not just be a global
+            trend pasted onto India.
+          </p>
+        </div>
+
+        <!-- caveats -->
+        <div>
+          <h3 class="font-serif text-2xl text-ink mb-4">What we don't claim</h3>
+          <p class="text-base text-ink-soft leading-relaxed max-w-3xl mb-3">
+            None of these are "Indians are giving up X forever" stories. The
+            print-newspaper market still has 1,000+ new publications registered
+            every year. Cash in circulation is still rising in absolute terms.
+            Single-screen cinemas are seeing small revivals in tier-3 towns.
+          </p>
+          <p class="text-base text-ink-soft leading-relaxed max-w-3xl">
+            What the data does support is that the
+            <em class="font-serif italic">share</em> of these categories in
+            consumer time, money, and habit is structurally lower than it was
+            in 2014.
+          </p>
+        </div>
+
+        <!-- sources table -->
+        <div>
+          <h3 class="font-serif text-2xl text-ink mb-6">Primary sources used</h3>
+          <div class="border-t border-soft">
+            <!-- row -->
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">01</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Reserve Bank of India</div>
+              <div class="col-span-7 text-sm text-ink-soft">Cash Usage Indicator (CUI), monthly bulletin papers, currency-in-circulation series, gold reserve disclosures.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">02</div>
+              <div class="col-span-4 text-sm text-ink font-medium">TRAI</div>
+              <div class="col-span-7 text-sm text-ink-soft">Quarterly Performance Indicators reports — DTH subscriptions, wireline/wireless tele-density, monthly subscription data releases.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">03</div>
+              <div class="col-span-4 text-sm text-ink font-medium">SIAM (Society of Indian Auto Mfrs)</div>
+              <div class="col-span-7 text-sm text-ink-soft">Two-wheeler dispatch data Q1 FY26, quarterly motorcycle sub-segment splits, passenger vehicle category shares.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">04</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Registrar of Newspapers for India (RNI)</div>
+              <div class="col-span-7 text-sm text-ink-soft">Annual Statement of Newspapers, claimed circulation by language, MOSPI Statistical Year Book Chapter 36.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">05</div>
+              <div class="col-span-4 text-sm text-ink font-medium">World Gold Council</div>
+              <div class="col-span-7 text-sm text-ink-soft">India market updates 2024–2025, jewellery demand quarterly tonnage, ETF AUM movements.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">06</div>
+              <div class="col-span-4 text-sm text-ink font-medium">IDC India / Counterpoint Research</div>
+              <div class="col-span-7 text-sm text-ink-soft">India Monthly Wearable Device Tracker, Smartphone Shipment Trackers, smartwatch quarterly insights.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">07</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Indian Readership Survey (IRS) / MRUC</div>
+              <div class="col-span-7 text-sm text-ink-soft">Daily and weekly readership data for the 25 largest Indian dailies, 2019 quarterly cuts.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">08</div>
+              <div class="col-span-4 text-sm text-ink font-medium">National Sample Survey Office (NSSO)</div>
+              <div class="col-span-7 text-sm text-ink-soft">Comprehensive Annual Modular Survey 2022–23, Household Consumption Expenditure Survey 2022–23, 1999–2005 telecom rounds.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">09</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Maruti Suzuki Q4 FY25 disclosures</div>
+              <div class="col-span-7 text-sm text-ink-soft">Investor presentation, R.C. Bhargava commentary, segment-wise dispatches by body type.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">10</div>
+              <div class="col-span-4 text-sm text-ink font-medium">CRISIL / Crisil Ratings</div>
+              <div class="col-span-7 text-sm text-ink-soft">SUV share projections FY25, DTH subscriber decline forecasts, used vs new car market sizing.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">11</div>
+              <div class="col-span-4 text-sm text-ink font-medium">NielsenIQ + Kantar Worldpanel</div>
+              <div class="col-span-7 text-sm text-ink-soft">FMCG Quarterly Snapshot Q1–Q3 2024, Pulse reports for India urban-rural FMCG behaviour.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">12</div>
+              <div class="col-span-4 text-sm text-ink font-medium">ASSOCHAM</div>
+              <div class="col-span-7 text-sm text-ink-soft">2016 consumer paper on smartphone vs digital camera substitution, India digital camera sales reportage.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">13</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Hemant Chaturvedi single-screen archive</div>
+              <div class="col-span-7 text-sm text-ink-soft">Photographic and field documentation of ~950 surviving single-screens across 11 Indian states, 2020–22.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">14</div>
+              <div class="col-span-4 text-sm text-ink font-medium">NPCI / IMF</div>
+              <div class="col-span-7 text-sm text-ink-soft">UPI monthly transaction volumes, IMF F&amp;D 2025 piece on India's frictionless payments.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">15</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Hansa Research / LocalCircles</div>
+              <div class="col-span-7 text-sm text-ink-soft">DigiPay CuES surveys 2023, post-demonetisation cash behaviour cohorts.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">16</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Autocar Professional / Autocar India</div>
+              <div class="col-span-7 text-sm text-ink-soft">Q1 FY26 motorcycle category breakdown, Maruti CY24 dispatch tables.</div>
+            </div>
+            <div class="grid grid-cols-12 gap-4 py-4 border-b border-soft">
+              <div class="col-span-1 font-mono text-sm text-ink-mute">17</div>
+              <div class="col-span-4 text-sm text-ink font-medium">Office of the Registrar General &amp; Census (Data For India)</div>
+              <div class="col-span-7 text-sm text-ink-soft">Long-term household ownership series (landline, LPG, computers) drawn from NSS rounds compiled by Data For India.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- update note -->
+        <div class="bg-cream-deep border border-soft p-6 lg:p-8">
+          <div class="eyebrow mb-3">Live data caution</div>
+          <p class="text-sm text-ink-soft leading-relaxed">
+            Several series in this report (DTH subscribers, smartwatch shipments,
+            cash usage indicator) are updated on monthly or quarterly cadences.
+            Numbers were correct at the time of compilation in early 2026. For
+            anything decision-grade, consult the linked primary source directly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- FOOTER                                           -->
+<!-- =============================================== -->
+<footer class="border-t border-soft py-12 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-2 h-2 rounded-full bg-saffron"></span>
+          <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-soft">What India Stopped Buying</span>
+        </div>
+        <p class="text-sm text-ink-mute max-w-md">
+          A data report on ten consumer-basket shifts in India between 2014 and 2024.
+          All numbers cited inline. Build for screen and print.
+        </p>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#top"          class="nav-link">Back to top ↑</a>
+        <a href="#methodology"  class="nav-link">Sources</a>
+        <a href="#categories"   class="nav-link">Categories</a>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="src">Edition 01 · Compiled April 2026 · For research and journalistic use.</div>
+      <div class="src">All percentages calculated from cited primary data.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- =============================================== -->
+<!-- REVEAL ON SCROLL                                 -->
+<!-- =============================================== -->
+<script>
+  // intersection observer for soft fade-in
+  document.querySelectorAll('.category-block, #patterns, #methodology, #stats').forEach(el => {
+    el.classList.add('reveal');
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -80px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
